@@ -1,0 +1,13 @@
+<mvc:View
+    controllerName="ui5.walkthrough.controller.App"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true">
+    <!-- Shell : 앱의 외각 레이아웃 컨테이너 -->
+    <Shell>
+        <!-- App: 여러 페이지를 담는 컨테이너, 라우팅시 여기에 페이지 전환 -->
+        <App
+            class="myAppDemoWT"
+            id="app"/>
+    </Shell>
+</mvc:View>

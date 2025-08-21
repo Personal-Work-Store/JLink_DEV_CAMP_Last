@@ -1,0 +1,247 @@
+<!-- <mvc:View
+    controllerName="ui5.walkthrough.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+
+    <ObjectPageLayout
+        id="objPage"
+        showTitleInHeaderContent="true"
+        alwaysShowContentHeader="true">
+
+        <headerTitle>
+            <ObjectPageHeader
+                objectTitle="{request_product}"
+                objectSubtitle="요청 번호: {request_number}">
+                <actions>
+                    <ObjectPageHeaderActionButton 
+                        icon="sap-icon://edit" 
+                        text="편집" 
+                        press="onEdit"/>
+                    <ObjectPageHeaderActionButton 
+                        icon="sap-icon://delete" 
+                        text="삭제" 
+                        press="onDelete"/>
+                    <ObjectPageHeaderActionButton 
+                        icon="sap-icon://copy" 
+                        text="복사" 
+                        press="onCopy"/>
+                </actions>
+            </ObjectPageHeader>
+        </headerTitle>
+
+        <headerContent>
+            <m:HBox class="sapUiMediumMargin">
+                <m:VBox class="sapUiMediumMarginEnd">
+                    <m:Label text="요청자"/>
+                    <m:Text text="{requestor}" class="sapUiLargeText"/>
+                </m:VBox>
+                <m:VBox class="sapUiMediumMarginEnd">
+                    <m:Label text="요청 일자"/>
+                    <m:Text text="{request_date}" class="sapUiLargeText"/>
+                </m:VBox>
+                <m:VBox class="sapUiMediumMarginEnd">
+                    <m:Label text="처리 상태"/>
+                    <m:ObjectStatus 
+                        text="{path: 'request_state', formatter: '.formatter.statusText'}"
+                        state="{path: 'request_state', formatter: '.formatter.statusState'}"/>
+                </m:VBox>
+                <m:VBox>
+                    <m:Label text="요청 수량"/>
+                    <m:Text text="{request_quantity}" class="sapUiLargeText"/>
+                </m:VBox>
+            </m:HBox>
+        </headerContent>
+
+        <sections>
+            <ObjectPageSection title="일반 정보" titleUppercase="false">
+                <subSections>
+                    <ObjectPageSubSection title="요청 정보">
+                        <blocks>
+                            <f:SimpleForm 
+                                editable="false" 
+                                layout="ResponsiveGridLayout"
+                                labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12"
+                                adjustLabelSpan="false"
+                                emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0"
+                                columnsXL="1" columnsL="1" columnsM="1"
+                                singleContainerFullSize="false">
+                                <f:content>
+                                    <core:Title text="기본 정보"/>
+                                    <m:Label text="요청 번호"/>
+                                    <m:Text text="{request_number}"/>
+                                    
+                                    <m:Label text="요청 물품"/>
+                                    <m:Text text="{request_product}"/>
+                                    
+                                    <m:Label text="요청 수량"/>
+                                    <m:Text text="{request_quantity}"/>
+                                    
+                                    <m:Label text="요청자"/>
+                                    <m:Text text="{requestor}"/>
+                                    
+                                    <m:Label text="요청 일자"/>
+                                    <m:Text text="{request_date}"/>
+                                    
+                                    <m:Label text="처리 상태"/>
+                                    <m:ObjectStatus 
+                                        text="{path: 'request_state', formatter: '.formatter.statusText'}"
+                                        state="{path: 'request_state', formatter: '.formatter.statusState'}"/>
+                                    
+                                    <core:Title text="추가 정보"/>
+                                    <m:Label text="요청 사유"/>
+                                    <m:Text text="{request_reason}"/>
+                                    
+                                    <m:Label text="예상 가격"/>
+                                    <m:Text text="{request_estimated_price}"/>
+                                    
+                                    <m:Label text="거절 사유"/>
+                                    <m:Text text="{request_reject_reason}"/>
+                                </f:content>
+                            </f:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+    </ObjectPageLayout>
+</mvc:View> -->
+<mvc:View
+    controllerName="ui5.walkthrough.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+
+    <ObjectPageLayout
+        id="objPage"
+        showTitleInHeaderContent="true"
+        alwaysShowContentHeader="true"
+        busy="{view>/busy}">
+
+        <headerTitle>
+            <ObjectPageHeader
+                objectTitle="{request_product}"
+                objectSubtitle="요청 번호: {request_number}">
+                <actions>
+                    <ObjectPageHeaderActionButton 
+                        id="editButton"
+                        icon="sap-icon://edit" 
+                        text="편집" 
+                        press="onEdit"
+                        visible="{= !${view>/editMode}}"/>
+                    <ObjectPageHeaderActionButton 
+                        id="saveButton"
+                        icon="sap-icon://save" 
+                        text="저장" 
+                        press="onSave"
+                        type="Emphasized"
+                        visible="{view>/editMode}"/>
+                    <ObjectPageHeaderActionButton 
+                        id="cancelButton"
+                        icon="sap-icon://sys-cancel" 
+                        text="취소" 
+                        press="onCancel"
+                        visible="{view>/editMode}"/>
+                    <ObjectPageHeaderActionButton 
+                        icon="sap-icon://delete" 
+                        text="삭제" 
+                        press="onDelete"
+                        visible="{= !${view>/editMode}}"/>
+                </actions>
+            </ObjectPageHeader>
+        </headerTitle>
+
+        <headerContent>
+            <m:HBox class="sapUiMediumMargin">
+                <m:VBox class="sapUiMediumMarginEnd">
+                    <m:Label text="요청자"/>
+                    <m:Text text="{requestor}" class="sapUiLargeText"/>
+                </m:VBox>
+                <m:VBox class="sapUiMediumMarginEnd">
+                    <m:Label text="요청 일자"/>
+                    <m:Text text="{request_date}" class="sapUiLargeText"/>
+                </m:VBox>
+                <m:VBox class="sapUiMediumMarginEnd">
+                    <m:Label text="처리 상태"/>
+                    <m:ObjectStatus 
+                        text="{path: 'request_state', formatter: '.formatter.statusText'}"
+                        state="{path: 'request_state', formatter: '.formatter.statusState'}"/>
+                </m:VBox>
+                <m:VBox>
+                    <m:Label text="요청 수량"/>
+                    <m:Text text="{request_quantity}" class="sapUiLargeText"/>
+                </m:VBox>
+            </m:HBox>
+        </headerContent>
+
+        <sections>
+            <ObjectPageSection title="일반 정보" titleUppercase="false">
+                <subSections>
+                    <ObjectPageSubSection title="요청 정보">
+                        <blocks>
+                            <f:SimpleForm 
+                                id="requestForm"
+                                editable="{view>/editMode}" 
+                                layout="ResponsiveGridLayout"
+                                labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12"
+                                adjustLabelSpan="false"
+                                emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0"
+                                columnsXL="1" columnsL="1" columnsM="1"
+                                singleContainerFullSize="false">
+                                <f:content>
+                                    <core:Title text="기본 정보"/>
+                                    <m:Label text="요청 번호"/>
+                                    <m:Text text="{request_number}"/>
+                                    
+                                    <m:Label text="요청 물품"/>
+                                    <m:Text text="{request_product}" visible="{= !${view>/editMode}}"/>
+                                    <m:Input value="{request_product}" visible="{view>/editMode}" required="true"/>
+                                    
+                                    <m:Label text="요청 수량"/>
+                                    <m:Text text="{request_quantity}" visible="{= !${view>/editMode}}"/>
+                                    <m:Input type="Number" value="{request_quantity}" visible="{view>/editMode}" required="true"/>
+                                    
+                                    <m:Label text="요청자"/>
+                                    <m:Text text="{requestor}" visible="{= !${view>/editMode}}"/>
+                                    <m:Input value="{requestor}" visible="{view>/editMode}" required="true"/>
+                                    
+                                    <m:Label text="요청 일자"/>
+                                    <m:Text text="{request_date}" visible="{= !${view>/editMode}}"/>
+                                    <m:DatePicker value="{request_date}" visible="{view>/editMode}"/>
+                                    
+                                    <m:Label text="처리 상태"/>
+                                    <m:ObjectStatus 
+                                        text="{path: 'request_state', formatter: '.formatter.statusText'}"
+                                        state="{path: 'request_state', formatter: '.formatter.statusState'}"
+                                        visible="{= !${view>/editMode}}"/>
+                                    <m:Select selectedKey="{request_state}" visible="{view>/editMode}">
+                                        <core:Item key="A" text="승인"/>
+                                        <core:Item key="B" text="처리 대기"/>
+                                        <core:Item key="C" text="반려"/>
+                                    </m:Select>
+                                    
+                                    <core:Title text="추가 정보"/>
+                                    <m:Label text="요청 사유"/>
+                                    <m:Text text="{request_reason}" visible="{= !${view>/editMode}}"/>
+                                    <m:TextArea value="{request_reason}" visible="{view>/editMode}" rows="3"/>
+                                    
+                                    <m:Label text="예상 가격"/>
+                                    <m:Text text="{request_estimated_price}" visible="{= !${view>/editMode}}"/>
+                                    <m:Input type="Number" value="{request_estimated_price}" visible="{view>/editMode}"/>
+                                    
+                                    <m:Label text="거절 사유"/>
+                                    <m:Text text="{request_reject_reason}" visible="{= !${view>/editMode}}"/>
+                                    <m:TextArea value="{request_reject_reason}" visible="{view>/editMode}" rows="3"/>
+                                </f:content>
+                            </f:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+    </ObjectPageLayout>
+</mvc:View>

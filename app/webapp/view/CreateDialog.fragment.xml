@@ -1,0 +1,115 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+>
+    <Dialog
+        title="새 요청 생성"
+        contentWidth="500px"
+        draggable="true"
+        resizable="true"
+    >
+        <content>
+            <form:SimpleForm
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4"
+                labelSpanL="4"
+                labelSpanM="4"
+                labelSpanS="12"
+                adjustLabelSpan="false"
+                emptySpanXL="0"
+                emptySpanL="0"
+                emptySpanM="0"
+                emptySpanS="0"
+                columnsXL="1"
+                columnsL="1"
+                columnsM="1"
+                singleContainerFullSize="true"
+            >
+                <form:content>
+                    <!-- 요청 물품 (필수) -->
+                    <Label text="요청 물품*" required="true" />
+                    <Input
+                        id="createProductInput"
+                        value=""
+                        placeholder="요청할 물품을 입력하세요"
+                        width="100%"
+                        required="true"
+                    />
+
+                    <!-- 요청 수량 -->
+                    <Label text="요청 수량" />
+                    <Input
+                        id="createQuantityInput"
+                        value="1"
+                        type="Number"
+                        width="100%"
+                    />
+
+                    <!-- 요청자 (필수) -->
+                    <Label text="요청자*" required="true" />
+                    <Input
+                        id="createRequestorInput"
+                        value=""
+                        placeholder="요청자 이름을 입력하세요"
+                        width="100%"
+                        required="true"
+                    />
+
+                    <!-- 요청 일자 (수정된 부분) -->
+                    <Label text="요청 일자" />
+                    <DatePicker
+                        id="createDatePicker"
+                        displayFormat="yyyy-MM-dd"
+                        valueFormat="yyyy-MM-dd"
+                        width="100%"
+                    />
+
+                    <!-- 처리 상태 -->
+                    <Label text="처리 상태" />
+                    <Select
+                        id="createStateSelect"
+                        selectedKey="A"
+                        width="100%"
+                    >
+                        <core:Item key="A" text="승인 대기" />
+                        <core:Item key="B" text="처리 중" />
+                    </Select>
+
+                    <!-- 요청 사유 -->
+                    <Label text="요청 사유" />
+                    <TextArea
+                        id="createReasonInput"
+                        value=""
+                        placeholder="요청 사유를 입력하세요 (선택사항)"
+                        width="100%"
+                        rows="3"
+                    />
+
+                    <!-- 예상 가격 -->
+                    <Label text="예상 가격" />
+                    <Input
+                        id="createPriceInput"
+                        value=""
+                        type="Number"
+                        placeholder="예상 가격 (원)"
+                        width="100%"
+                    />
+                </form:content>
+            </form:SimpleForm>
+        </content>
+        
+        <buttons>
+            <Button
+                text="생성"
+                type="Emphasized"
+                press="onCreateConfirm"
+            />
+            <Button
+                text="취소"
+                press="onCreateCancel"
+            />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

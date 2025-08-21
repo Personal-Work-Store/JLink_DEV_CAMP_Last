@@ -1,0 +1,55 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    
+    <ViewSettingsDialog
+        id="viewSettingsDialog"
+        confirm="onViewSettingsConfirm"
+        reset="onViewSettingsReset"
+        cancel="onViewSettingsCancel">
+        
+        <!-- Sort Items -->
+        <sortItems>
+            <ViewSettingsItem 
+                key="request_number" 
+                text="{i18n>requestNumber}" 
+                selected="true" />
+            <ViewSettingsItem 
+                key="request_date" 
+                text="{i18n>requestDate}" />
+            <ViewSettingsItem 
+                key="requestor" 
+                text="{i18n>requestor}" />
+            <ViewSettingsItem 
+                key="request_product" 
+                text="{i18n>requestProduct}" />
+        </sortItems>
+        
+        <!-- Filter Items -->
+        <filterItems>
+            <ViewSettingsFilterItem 
+                key="requestState" 
+                text="{i18n>requestState}" 
+                multiSelect="false">
+                <items>
+                    <ViewSettingsItem 
+                        key="request_state_A" 
+                        text="{i18n>approved}" />
+                    <ViewSettingsItem 
+                        key="request_state_B" 
+                        text="{i18n>pending}" />
+                </items>
+            </ViewSettingsFilterItem>
+        </filterItems>
+        
+        <!-- Group Items -->
+        <groupItems>
+            <ViewSettingsItem 
+                key="request_state" 
+                text="{i18n>requestState}" />
+            <ViewSettingsItem 
+                key="requestor" 
+                text="{i18n>requestor}" />
+        </groupItems>
+    </ViewSettingsDialog>
+</core:FragmentDefinition>

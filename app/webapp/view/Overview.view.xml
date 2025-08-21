@@ -1,0 +1,233 @@
+<mvc:View
+    controllerName="ui5.walkthrough.controller.Overview"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+>
+    <f:DynamicPage
+        id="dynamicPageId"
+        headerExpanded="true"
+        toggleHeaderOnTitleClick="false"
+    >
+        <!-- Page Header -->
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="{i18n>overviewTitle}" />
+                </f:heading>
+                <f:actions>
+                    <Button
+                        id="btnCreate"
+                        text="{i18n>create}"
+                        type="Emphasized"
+                        press="onCreate"
+                        icon="sap-icon://add"
+                    />
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <!-- Filter Header -->
+        <f:header>
+            <f:DynamicPageHeader pinnable="true">
+                <VBox class="sapUiMediumMargin">
+                    <form:SimpleForm
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="2"
+                        labelSpanL="2"
+                        labelSpanM="3"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="0"
+                        emptySpanL="0"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="1"
+                        singleContainerFullSize="false"
+                    >
+                        <form:content>
+                            <!-- 요청 번호 -->
+                            <Label text="{i18n>requestNumber}" />
+                            <Input
+                                id="inpNo"
+                                value=""
+                                placeholder="{i18n>requestNumberPlaceholder}"
+                                width="100%"
+                            />
+
+                            <!-- 요청 물품 -->
+                            <Label text="{i18n>requestProduct}" />
+                            <Input
+                                id="inpProd"
+                                value=""
+                                placeholder="{i18n>requestProductPlaceholder}"
+                                width="100%"
+                            />
+
+                            <!-- 요청자 -->
+                            <Label text="{i18n>requestor}" />
+                            <Input
+                                id="inpReqor"
+                                value=""
+                                placeholder="{i18n>requestorPlaceholder}"
+                                width="100%"
+                            />
+
+                            <!-- 요청 일자 -->
+                            <Label text="{i18n>requestDate}" />
+                            <DatePicker
+                                id="dpDate"
+                                value=""
+                                placeholder="{i18n>requestDatePlaceholder}"
+                                width="100%"
+                                displayFormat="yyyy-MM-dd"
+                                valueFormat="yyyy-MM-dd"
+                            />
+
+                            <!-- 처리 상태 -->
+                            <Label text="{i18n>requestState}" />
+                            <Select
+                                id="cbState"
+                                width="100%"
+                            >
+                                <core:Item
+                                    key=""
+                                    text="{i18n>all}"
+                                />
+                                <core:Item
+                                    key="A"
+                                    text="{i18n>approved}"
+                                />
+                                <core:Item
+                                    key="B"
+                                    text="{i18n>pending}"
+                                />
+                            </Select>
+
+                            <!-- 버튼 영역 -->
+                            <Label text="" />
+                            <HBox>
+                                <Button
+                                    id="btnSearch"
+                                    text="{i18n>search}"
+                                    type="Emphasized"
+                                    press="onSearch"
+                                    class="sapUiTinyMarginEnd"
+                                />
+                                <Button
+                                    id="btnReset"
+                                    text="{i18n>reset}"
+                                    press="onReset"
+                                />
+                            </HBox>
+                        </form:content>
+                    </form:SimpleForm>
+                </VBox>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <!-- Page Content -->
+        <f:content>
+            <VBox class="sapUiContentPadding">
+                <Table
+                    id="tbl"
+                    items="{/Request}"
+                    mode="MultiSelect"
+                    selectionChange="onSelectionChange"
+                    growing="true"
+                    growingThreshold="20"
+                >
+                    <!-- Table Header Toolbar -->
+                    <headerToolbar>
+                        <Toolbar>
+                            <Title text="{i18n>requestList}" />
+                            <ToolbarSpacer />
+                            <Button
+                                id="btnDeleteSelected"
+                                text="{i18n>delete}"
+                                icon="sap-icon://delete"
+                                type="Transparent"
+                                enabled="false"
+                                press="onDeleteSelected"
+                            />
+                            <Button
+                                id="btnViewSettings"
+                                icon="sap-icon://action-settings"
+                                tooltip="{i18n>sortFilterGroup}"
+                                type="Transparent"
+                                press="onOpenViewSettings"
+                            />
+                        </Toolbar>
+                    </headerToolbar>
+
+                    <!-- Table Columns -->
+                    <columns>
+                        <Column width="12em">
+                            <Text text="{i18n>requestNumber}" />
+                        </Column>
+                        <Column
+                            width="12em"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                        >
+                            <Text text="{i18n>requestProduct}" />
+                        </Column>
+                        <Column
+                            width="8em"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                        >
+                            <Text text="{i18n>requestQuantity}" />
+                        </Column>
+                        <Column
+                            width="10em"
+                            minScreenWidth="Desktop"
+                            demandPopin="true"
+                        >
+                            <Text text="{i18n>requestor}" />
+                        </Column>
+                        <Column
+                            width="10em"
+                            minScreenWidth="Desktop"
+                            demandPopin="true"
+                        >
+                            <Text text="{i18n>requestDate}" />
+                        </Column>
+                        <Column width="8em">
+                            <Text text="{i18n>requestState}" />
+                        </Column>
+                    </columns>
+
+                    <!-- Table Items -->
+                    <items>
+                        <ColumnListItem
+                            press="onItemPress"
+                            type="Navigation"
+                        >
+                            <cells>
+                                <Text text="{request_number}" />
+                                <Text text="{request_product}" />
+                                <Text text="{request_quantity}" />
+                                <Text text="{requestor}" />
+                                <Text text="{request_date}" />
+                                <ObjectStatus
+                                    text="{path: 'request_state', formatter: '.formatter.statusText'}"
+                                    state="{path: 'request_state', formatter: '.formatter.statusState'}"
+                                />
+                                <Text text="{path: 'request_number', formatter: '.formatter.requestNumberText'}" />
+                                <Text text="{path: 'request_quantity', formatter: '.formatter.numberText'}" />
+                                <Text text="{path: 'request_date', formatter: '.formatter.dateText'}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>
