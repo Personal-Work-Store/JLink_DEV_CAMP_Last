@@ -1,3 +1,4 @@
+<!-- 앱의 최상단 레이아웃 구조 -->
 <mvc:View
     controllerName="ui5.walkthrough.controller.App"
     xmlns="sap.m"

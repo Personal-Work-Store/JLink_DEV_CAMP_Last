@@ -1,3 +1,4 @@
+<!-- 메인 페이지 -->
 <mvc:View
     controllerName="ui5.walkthrough.controller.Overview"
     xmlns:mvc="sap.ui.core.mvc"
@@ -144,65 +145,94 @@
                     growingThreshold="20"
                 >
                     <!-- Table Header Toolbar -->
-                    <headerToolbar>
-                        <Toolbar>
-                            <Title text="{i18n>requestList}" />
-                            <ToolbarSpacer />
-                            <Button
-                                id="btnDeleteSelected"
-                                text="{i18n>delete}"
-                                icon="sap-icon://delete"
-                                type="Transparent"
-                                enabled="false"
-                                press="onDeleteSelected"
-                            />
-                            <Button
-                                id="btnViewSettings"
-                                icon="sap-icon://action-settings"
-                                tooltip="{i18n>sortFilterGroup}"
-                                type="Transparent"
-                                press="onOpenViewSettings"
-                            />
-                        </Toolbar>
-                    </headerToolbar>
+                    <!-- Table Header Toolbar -->
+<headerToolbar>
+    <Toolbar>
+        <Title text="{i18n>requestList}" />
+        <ToolbarSpacer />
+        <Button
+            id="btnDeleteSelected"
+            text="{i18n>delete}"
+            icon="sap-icon://delete"
+            type="Transparent"
+            enabled="false"
+            visible="false"
+            press="onDeleteSelected"
+        />
+    </Toolbar>
+</headerToolbar>
+
 
                     <!-- Table Columns -->
                     <columns>
-                        <Column width="12em">
-                            <Text text="{i18n>requestNumber}" />
-                        </Column>
-                        <Column
-                            width="12em"
-                            minScreenWidth="Tablet"
-                            demandPopin="true"
-                        >
-                            <Text text="{i18n>requestProduct}" />
-                        </Column>
-                        <Column
-                            width="8em"
-                            minScreenWidth="Tablet"
-                            demandPopin="true"
-                        >
-                            <Text text="{i18n>requestQuantity}" />
-                        </Column>
-                        <Column
-                            width="10em"
-                            minScreenWidth="Desktop"
-                            demandPopin="true"
-                        >
-                            <Text text="{i18n>requestor}" />
-                        </Column>
-                        <Column
-                            width="10em"
-                            minScreenWidth="Desktop"
-                            demandPopin="true"
-                        >
-                            <Text text="{i18n>requestDate}" />
-                        </Column>
-                        <Column width="8em">
-                            <Text text="{i18n>requestState}" />
-                        </Column>
-                    </columns>
+    <Column width="12em">
+        <Button 
+            text="{i18n>requestNumber}" 
+            type="Transparent"
+            press="onColumnSort"
+        >
+            <customData>
+                <core:CustomData key="sortProperty" value="request_number" />
+            </customData>
+        </Button>
+    </Column>
+    <Column width="12em" minScreenWidth="Tablet" demandPopin="true">
+        <Button 
+            text="{i18n>requestProduct}" 
+            type="Transparent"
+            press="onColumnSort"
+        >
+            <customData>
+                <core:CustomData key="sortProperty" value="request_product" />
+            </customData>
+        </Button>
+    </Column>
+    <Column width="8em" minScreenWidth="Tablet" demandPopin="true">
+        <Button 
+            text="{i18n>requestQuantity}" 
+            type="Transparent"
+            press="onColumnSort"
+        >
+            <customData>
+                <core:CustomData key="sortProperty" value="request_quantity" />
+            </customData>
+        </Button>
+    </Column>
+    <Column width="10em" minScreenWidth="Desktop" demandPopin="true">
+        <Button 
+            text="{i18n>requestor}" 
+            type="Transparent"
+            press="onColumnSort"
+        >
+            <customData>
+                <core:CustomData key="sortProperty" value="requestor" />
+            </customData>
+        </Button>
+    </Column>
+    <Column width="10em" minScreenWidth="Desktop" demandPopin="true">
+        <Button 
+            text="{i18n>requestDate}" 
+            type="Transparent"
+            press="onColumnSort"
+        >
+            <customData>
+                <core:CustomData key="sortProperty" value="request_date" />
+            </customData>
+        </Button>
+    </Column>
+    <Column width="8em">
+        <Button 
+            text="{i18n>requestState}" 
+            type="Transparent"
+            press="onColumnSort"
+        >
+            <customData>
+                <core:CustomData key="sortProperty" value="request_state" />
+            </customData>
+        </Button>
+    </Column>
+</columns>
+
 
                     <!-- Table Items -->
                     <items>

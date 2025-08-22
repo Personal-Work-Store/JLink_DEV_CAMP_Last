@@ -1,28 +1,3 @@
-// sap.ui.define([
-//     "sap/ui/core/mvc/Controller",
-//     "../model/formatter"
-// ], function(Controller, formatter) {
-//     "use strict";
-//     return Controller.extend("ui5.walkthrough.controller.Detail", {
-//       formatter: formatter,  
-//       onInit: function () {
-//             this.getOwnerComponent().getRouter().getRoute("detail").attachPatternMatched(this._onObjectMatched, this);
-//         },
-//         _onObjectMatched: function(oEvent) {
-//             var sId = oEvent.getParameter("arguments").id;
-//             this.getView().bindElement({
-//                 path: "/Request(" + sId + ")"
-//             });
-//         },
-//         onEdit: function() {
-//             // 편집 기능 구현
-//         },
-//         onDelete: function() {
-//             // 삭제 기능 구현
-//         }
-//     });
-// });
-
 sap.ui.define([
     "sap/ui/core/mvc/Controller",
     "sap/ui/model/json/JSONModel",

@@ -17,11 +17,6 @@
                 labelSpanL="4"
                 labelSpanM="4"
                 labelSpanS="12"
-                adjustLabelSpan="false"
-                emptySpanXL="0"
-                emptySpanL="0"
-                emptySpanM="0"
-                emptySpanS="0"
                 columnsXL="1"
                 columnsL="1"
                 columnsM="1"
@@ -39,12 +34,16 @@
                     />
 
                     <!-- 요청 수량 -->
-                    <Label text="요청 수량" />
+                    <Label text="요청 수량*" required="true" />
                     <Input
                         id="createQuantityInput"
                         value="1"
                         type="Number"
                         width="100%"
+                        required="true"
+                        min="1"
+                        max="100"
+                        liveChange="onEstimateChange"
                     />
 
                     <!-- 요청자 (필수) -->
@@ -57,26 +56,6 @@
                         required="true"
                     />
 
-                    <!-- 요청 일자 (수정된 부분) -->
-                    <Label text="요청 일자" />
-                    <DatePicker
-                        id="createDatePicker"
-                        displayFormat="yyyy-MM-dd"
-                        valueFormat="yyyy-MM-dd"
-                        width="100%"
-                    />
-
-                    <!-- 처리 상태 -->
-                    <Label text="처리 상태" />
-                    <Select
-                        id="createStateSelect"
-                        selectedKey="A"
-                        width="100%"
-                    >
-                        <core:Item key="A" text="승인 대기" />
-                        <core:Item key="B" text="처리 중" />
-                    </Select>
-
                     <!-- 요청 사유 -->
                     <Label text="요청 사유" />
                     <TextArea
@@ -87,19 +66,28 @@
                         rows="3"
                     />
 
-                    <!-- 예상 가격 -->
-                    <Label text="예상 가격" />
+                    <!-- 예상 가격(단가) -->
+                    <Label text="예상 가격(단가)*" required="true" />
                     <Input
                         id="createPriceInput"
                         value=""
                         type="Number"
                         placeholder="예상 가격 (원)"
                         width="100%"
+                        required="true"
+                        min="0"
+                        liveChange="onEstimateChange"
+                    />
+
+                    <!-- 총 예상 금액 (실시간 계산, 출력만) -->
+                    <Label text="총 예상 금액" />
+                    <Text
+                        id="totalEstimateText"
+                        text="0 원"
                     />
                 </form:content>
             </form:SimpleForm>
         </content>
-        
         <buttons>
             <Button
                 text="생성"

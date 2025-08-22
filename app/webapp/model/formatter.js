@@ -1,22 +1,3 @@
-// sap.ui.define([], () => {
-// 	"use strict";
-
-// 	return {
-// 		statusText(sStatus) {
-// 			const oResourceBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
-// 			switch (sStatus) {
-// 				case "A":
-// 					return oResourceBundle.getText("invoiceStatusA");
-// 				case "B":
-// 					return oResourceBundle.getText("invoiceStatusB");
-// 				case "C":
-// 					return oResourceBundle.getText("invoiceStatusC");
-// 				default:
-// 					return sStatus;
-// 			}
-// 		}
-// 	};
-// });
 sap.ui.define([], function () {
     "use strict";
 
@@ -33,7 +14,7 @@ sap.ui.define([], function () {
                     return oResourceBundle.getText("approved");
                 case "B":
                     return oResourceBundle.getText("pending");
-                case "C":
+                case "R":
                     return "반려"; // 또는 oResourceBundle.getText("rejected")
                 default:
                     return sStatus;
@@ -51,7 +32,7 @@ sap.ui.define([], function () {
                     return "Success";   // 승인 -> 녹색
                 case "B":
                     return "Warning";   // 처리대기 -> 노란색
-                case "C":
+                case "R":
                     return "Error";     // 반려 -> 빨간색
                 default:
                     return "None";      // 기타 -> 기본색

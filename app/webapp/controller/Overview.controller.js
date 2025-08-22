@@ -93,6 +93,11 @@ sap.ui.define([
                 // 폼 데이터 수집
                 const oData = this._collectCreateData(oContent);
 
+                if (oData.request_quantity < 1 || oData.request_quantity > 100) {
+                    sap.m.MessageBox.error("요청 수량은 1 이상 100 이하로 입력하세요.");
+                    return;
+                }
+
                 // 유효성 검증
                 if (!this._validateCreateData(oData)) {
                     return;
@@ -427,6 +432,93 @@ sap.ui.define([
             oBinding.sort([]);
             oBinding.filter(this._collectFilters(), "Application");
             MessageToast.show("정렬/필터/그룹화가 초기화되었습니다.");
+        },
+
+        onEstimateChange: function() {
+            var qty = parseInt(this.byId("createQuantityInput").getValue(), 10) || 0;
+            var price = parseFloat(this.byId("createPriceInput").getValue()) || 0;
+            var total = qty * price;
+            this.byId("totalEstimateText").setText(total.toLocaleString() + " 원");
+        },
+
+        _aSortState: {},
+
+onColumnSort: function(oEvent) {
+    var oButton = oEvent.getSource();
+    var sProperty = this._getSortProperty(oButton);
+    
+    if (!sProperty) return;
+    
+    // 정렬 상태 토글
+    var bDescending = this._aSortState[sProperty] || false;
+    this._aSortState = {}; // 다른 컬럼 초기화
+    this._aSortState[sProperty] = !bDescending;
+    
+    // 정렬 적용
+    var oBinding = this.byId("tbl").getBinding("items");
+    var aSorters = [new sap.ui.model.Sorter(sProperty, !bDescending)];
+    oBinding.sort(aSorters);
+    
+    // 버튼 텍스트에 정렬 방향 표시
+    var sDirection = !bDescending ? " ↑" : " ↓";
+    var sOriginalText = oButton.getText().replace(/ [↑↓]$/, "");
+    oButton.setText(sOriginalText + sDirection);
+    
+    // 다른 버튼들 정렬 표시 제거
+    this._resetOtherColumnButtons(oButton);
+    
+    sap.m.MessageToast.show(`${sOriginalText} ${!bDescending ? "오름차순" : "내림차순"} 정렬`);
+},
+
+_getSortProperty: function(oButton) {
+    var aCustomData = oButton.getCustomData();
+    for (var i = 0; i < aCustomData.length; i++) {
+        if (aCustomData[i].getKey() === "sortProperty") {
+            return aCustomData[i].getValue();
         }
+    }
+    return null;
+},
+
+_resetOtherColumnButtons: function(oCurrentButton) {
+    var oTable = this.byId("tbl");
+    var aColumns = oTable.getColumns();
+    
+    aColumns.forEach(function(oColumn) {
+        var oButton = oColumn.getHeader();
+        if (oButton !== oCurrentButton && oButton.getText) {
+            var sText = oButton.getText().replace(/ [↑↓]$/, "");
+            oButton.setText(sText);
+        }
+    });
+},
+onSelectionChange: function (oEvent) {
+    const oTable = oEvent.getSource();
+    const aSelectedItems = oTable.getSelectedItems();
+    const bHasSelection = aSelectedItems.length > 0;
+    
+    const oDeleteButton = this.byId("btnDeleteSelected");
+    
+    if (bHasSelection) {
+        // 선택된 항목이 있을 때
+        oDeleteButton.setVisible(true);
+        oDeleteButton.setEnabled(true);
+        
+        // 선택된 개수에 따라 버튼 텍스트 동적 변경
+        const sText = aSelectedItems.length === 1 ? 
+            "선택한 항목 삭제" : 
+            `선택한 ${aSelectedItems.length}개 항목 삭제`;
+        oDeleteButton.setText(sText);
+        
+        // 버튼 스타일을 강조색으로 변경 (선택사항)
+        oDeleteButton.setType("Emphasized");
+    } else {
+        // 선택된 항목이 없을 때
+        oDeleteButton.setVisible(false);
+        oDeleteButton.setEnabled(false);
+        oDeleteButton.setType("Transparent"); // 기본 스타일로 복원
+    }
+},
+
     });
 });
